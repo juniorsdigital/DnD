@@ -9,6 +9,14 @@ npm test         # determinism, rules, saves, netcode
 npm run build    # static site in dist/ (works on GitHub Pages or any static host)
 ```
 
+## Deploy (GitHub Pages)
+`.github/workflows/deploy.yml` tests, builds and deploys on every push to `main`, or on demand from the Actions tab.
+
+To set it up once:
+1. In the repo, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+2. Pages on a private repo needs a paid GitHub plan (Pro, Team or Enterprise). On a free plan, make the repo public.
+3. Merge to `main`. The site URL appears on the workflow run and under Settings → Pages.
+
 ## How it is built
 
 | Layer | File | Notes |
