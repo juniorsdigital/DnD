@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seedworld — a seeded D&D text adventure</title>
+  <link rel="stylesheet" href="./src/ui/style.css" />
+</head>
+<body>
+  <header>
+    <h1>SEEDWORLD</h1>
+    <span id="seed" class="dim"></span>
+    <span id="clock"></span>
+    <span id="net" class="dim"></span>
+    <nav>
+      <button data-cmd="save 1">Save</button>
+      <button data-cmd="load 1">Load</button>
+      <button data-cmd="export">Export</button>
+      <button data-cmd="import">Import</button>
+      <button id="btn-menu">Menu</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="left">
+      <pre id="map" aria-label="Map"></pre>
+      <div id="legend" class="dim"></div>
+      <div id="pad">
+        <button data-cmd="nw">NW</button><button data-cmd="n">N</button><button data-cmd="ne">NE</button>
+        <button data-cmd="w">W</button><button data-cmd="look">Look</button><button data-cmd="e">E</button>
+        <button data-cmd="sw">SW</button><button data-cmd="s">S</button><button data-cmd="se">SE</button>
+      </div>
+      <div id="quick">
+        <button data-cmd="search">Search</button><button data-cmd="enter">Enter</button>
+        <button data-cmd="leave">Leave</button><button data-cmd="rest">Rest</button>
+        <button data-cmd="open">Open</button><button data-cmd="take">Take</button>
+      </div>
+    </section>
+
+    <section id="center">
+      <div id="log" role="log" aria-live="polite"></div>
+      <form id="cmdform" autocomplete="off">
+        <span id="prompt">&gt;</span>
+        <input id="cmd" placeholder="type a command — 'help' lists them" spellcheck="false" />
+      </form>
+    </section>
+
+    <section id="right">
+      <div id="combat"></div>
+      <div id="party"></div>
+      <div id="stash"></div>
+    </section>
+  </main>
+
+  <dialog id="start">
+    <form method="dialog" id="startform">
+      <h2>Seedworld</h2>
+      <p class="dim">Every location is generated from the seed. Share the seed, share the world.</p>
+      <div class="tabs">
+        <label><input type="radio" name="mode" value="local" checked /> Solo</label>
+        <label><input type="radio" name="mode" value="host" /> Host online</label>
+        <label><input type="radio" name="mode" value="guest" /> Join online</label>
+      </div>
+      <div class="row" data-show="local host">
+        <label>World seed <input name="seed" required /></label>
+        <button type="button" id="reroll" title="Random seed">⟳</button>
+      </div>
+      <div class="row" data-show="host guest">
+        <label>Room code <input name="room" /></label>
+        <label>Room password <input name="password" placeholder="optional" /></label>
+      </div>
+      <div class="row">
+        <label>Character name <input name="name" required maxlength="20" /></label>
+        <label>Class
+          <select name="cls">
+            <option value="fighter">Fighter</option><option value="rogue">Rogue</option>
+            <option value="wizard">Wizard</option><option value="cleric">Cleric</option>
+          </select>
+        </label>
+      </div>
+      <details data-show="host guest">
+        <summary>TURN server (for strict NATs)</summary>
+        <div class="row">
+          <label>URL <input name="turnUrl" placeholder="turn:turn.example.com:3478" /></label>
+          <label>User <input name="turnUser" /></label>
+          <label>Credential <input name="turnCred" type="password" /></label>
+        </div>
+      </details>
+      <div class="actions">
+        <button type="button" id="continue" hidden>Continue autosave</button>
+        <button type="button" id="hostsave" data-show="host" hidden>Host autosave</button>
+        <button type="submit" id="go">Start</button>
+      </div>
+      <p id="starterr" class="err"></p>
+      <p class="tiny dim">Rules adapted from the SRD 5.1 (CC-BY-4.0). Saves stay in this browser; use Export to move them.</p>
+    </form>
+  </dialog>
+
+  <dialog id="recruit">
+    <form method="dialog" id="recruitform">
+      <h3>Add a party member</h3>
+      <div class="row">
+        <label>Name <input name="name" required maxlength="20" /></label>
+        <label>Class
+          <select name="cls">
+            <option value="fighter">Fighter</option><option value="rogue">Rogue</option>
+            <option value="wizard">Wizard</option><option value="cleric">Cleric</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions"><button value="cancel" formnovalidate>Cancel</button><button value="ok">Add</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/ui/main.ts"></script>
+</body>
+</html>
